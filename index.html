@@ -5,24 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>World Gospel - Daily Bible Verse</title>
 <style>
-  body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    color:white;
-    text-align:center;
-    background:url('background.jpg') no-repeat center center fixed;
-    background-size:cover;
-    background-color:#0f172a;
-  }
-  body::before{
-    content:"";
-    position:fixed;
-    top:0;left:0;
-    width:100%;height:100%;
-    background:rgba(0,0,0,0.55);
-    z-index:-1;
-  }
-  header{padding:20px;background:rgba(245,158,11,0.95);color:#111;position:relative}
+  body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:white;text-align:center}
+  header{padding:20px;background:#f59e0b;color:#111;position:relative}
   header h1{margin:0;font-size:32px}
   .hamburger{position:absolute;top:18px;left:18px;font-size:28px;cursor:pointer;background:#111;color:white;border:0;padding:8px 13px;border-radius:8px;z-index:100}
   .side-menu{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#111827;color:white;transition:0.3s;z-index:200;text-align:left;padding-top:70px;box-shadow:5px 0 20px rgba(0,0,0,.5)}
@@ -32,16 +16,30 @@
   .close-btn{position:absolute;top:15px;right:15px;font-size:28px;cursor:pointer;background:none;border:0;color:white}
   .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:150}
   .overlay.show{display:block}
-  .hero{padding:80px 20px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('background.jpg');background-size:cover;background-position:center}
+  .hero{padding:60px 20px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?w=1200');background-size:cover}
   .verse-box{background:white;color:#111;max-width:650px;margin:30px auto;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
   .verse-box h2{color:#b45309}
   #verse{font-size:22px;line-height:1.6}
   #ref{font-weight:bold;margin-top:15px;color:#0f172a}
   #date{color:#666}
-  button.share{background:#f59e0b;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:15px}
+  .share-title{margin-top:20px;font-weight:bold;color:#111}
+  .share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+  .share-btn{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+  .share-btn span{font-size:11px;display:block}
+  .wa{background:#25D366}
+  .fb{background:#1877F2}
+  .x{background:#000}
+  .tg{background:#0088cc}
+  .ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+  .ms{background:#006AFF}
+  .mail{background:#EA4335}
+  .copy{background:#6b7280}
+  .more{background:#f59e0b;color:#111}
+  .share-labels{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+  .share-labels small{width:52px;text-align:center;color:#555;font-size:11px}
   .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
-  .card{background:rgba(30,41,59,0.92);padding:20px;border-radius:12px;width:250px}
-  footer{padding:20px;color:#cbd5e1}
+  .card{background:#1e293b;padding:20px;border-radius:12px;width:250px}
+  footer{padding:20px;color:#94a3b8}
 </style>
 </head>
 <body>
@@ -63,7 +61,22 @@
   <p id="date"></p>
   <p id="verse">Loading...</p>
   <p id="ref"></p>
-  <button class="share" onclick="shareVerse()">Share on WhatsApp</button>
+  <p class="share-title">Share this verse:</p>
+  <div class="share-row">
+    <button class="share-btn wa" onclick="shareWhatsApp()" title="WhatsApp">💬</button>
+    <button class="share-btn fb" onclick="shareFacebook()" title="Facebook">f</button>
+    <button class="share-btn x" onclick="shareX()" title="X">𝕏</button>
+    <button class="share-btn tg" onclick="shareTelegram()" title="Telegram">✈️</button>
+    <button class="share-btn ig" onclick="shareInstagram()" title="Instagram">📷</button>
+    <button class="share-btn ms" onclick="shareMessenger()" title="Messenger">💬</button>
+    <button class="share-btn mail" onclick="shareEmail()" title="Email">✉️</button>
+    <button class="share-btn copy" onclick="copyVerse()" title="Copy">🔗</button>
+    <button class="share-btn more" onclick="shareAll()" title="All Apps">↗️</button>
+  </div>
+  <div class="share-labels">
+    <small>WhatsApp</small><small>Facebook</small><small>X</small><small>Telegram</small><small>Instagram</small><small>Messenger</small><small>Email</small><small>Copy</small><small>All Apps</small>
+  </div>
+  <p id="copyMsg" style="color:green;font-size:13px;height:18px"></p>
 </div>
 <div class="grid" id="music">
   <div class="card"><h3>🙏 Daily Devotion</h3><p>Short encouragement every morning to start your day with God.</p></div>
@@ -94,9 +107,42 @@ const verse = verses[dayOfYear % verses.length];
 document.getElementById('date').innerText = today.toDateString();
 document.getElementById('verse').innerText = '"' + verse.t + '"';
 document.getElementById('ref').innerText = "- " + verse.r;
-function shareVerse(){
-  const text = verse.t + " - " + verse.r + " | From World Gospel";
-  window.open("https://wa.me/?text=" + encodeURIComponent(text));
+function getText(){
+  return '"' + verse.t + '" - ' + verse.r + ' | From World Gospel - ' + window.location.href;
+}
+function shareWhatsApp(){
+  window.open("https://wa.me/?text=" + encodeURIComponent(getText()));
+}
+function shareFacebook(){
+  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + "&quote=" + encodeURIComponent(getText()));
+}
+function shareX(){
+  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(getText()));
+}
+function shareTelegram(){
+  window.open("https://t.me/share/url?url=" + encodeURIComponent(window.location.href) + "&text=" + encodeURIComponent(getText()));
+}
+function shareInstagram(){
+  copyVerse("Copied! Now paste in Instagram");
+}
+function shareMessenger(){
+  window.open("https://www.facebook.com/dialog/send?link=" + encodeURIComponent(window.location.href) + "&app_id=123456789&redirect_uri=" + encodeURIComponent(window.location.href));
+}
+function shareEmail(){
+  window.location.href = "mailto:?subject=" + encodeURIComponent("Daily Verse - World Gospel") + "&body=" + encodeURIComponent(getText());
+}
+function copyVerse(msg){
+  navigator.clipboard.writeText(getText()).then(function(){
+    document.getElementById('copyMsg').innerText = msg || "Copied! Paste anywhere.";
+    setTimeout(function(){ document.getElementById('copyMsg').innerText = ""; }, 2500);
+  });
+}
+function shareAll(){
+  if(navigator.share){
+    navigator.share({title:"World Gospel - Daily Verse", text:getText(), url:window.location.href});
+  } else {
+    copyVerse("Copied! Share to any app.");
+  }
 }
 </script>
 </body>
