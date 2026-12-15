@@ -55,6 +55,8 @@
   .daily-prayer-box{background:#fef3c7;color:#111;border-left:4px solid #f59e0b;border-radius:10px;padding:15px 18px;margin:20px auto 0;text-align:left}
   .daily-prayer-title{font-weight:bold;color:#b45309;margin-bottom:6px;font-size:15px}
   #prayer{margin:0;font-size:16px;line-height:1.55;color:#1e293b;font-style:italic}
+  button.copy-prayer{background:#78350f;color:white;border:0;padding:8px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:10px;font-size:13px}
+  button.copy-prayer:hover{background:#451a03}
   .verse-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
   button.share{background:#f59e0b;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
   button.share-all{background:#16a34a;color:white;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
@@ -146,11 +148,12 @@
   <div class="daily-prayer-box">
     <div class="daily-prayer-title">🙏 Prayer of the Day</div>
     <p id="prayer">Loading prayer...</p>
+    <button class="copy-prayer" id="copyPrayerBtn" onclick="copyPrayer()">📋 Copy Prayer</button>
   </div>
   <div class="verse-actions">
     <button class="share" onclick="shareVerse()">Share on WhatsApp</button>
     <button class="share-all" onclick="shareAllApps()">📤 Share to Your Apps</button>
-    <button class="copy-verse" id="copyVerseBtn" onclick="copyVerse()">📋 Copy</button>
+    <button class="copy-verse" id="copyVerseBtn" onclick="copyVerse()">📋 Copy Verse</button>
   </div>
 </div>
 
@@ -277,11 +280,19 @@ function shareAllApps(){
 }
 
 function copyVerse(){
-  const text = '"' + verse.t + '" - ' + verse.r + "\nPrayer: " + dailyPrayer + " | From World Gospel";
+  const text = '"' + verse.t + '" - ' + verse.r + " | From World Gospel";
   navigator.clipboard.writeText(text);
   const btn = document.getElementById('copyVerseBtn');
-  btn.innerText = '✅ Copied!';
-  setTimeout(() => { btn.innerText = '📋 Copy'; }, 2500);
+  btn.innerText = '✅ Verse Copied!';
+  setTimeout(() => { btn.innerText = '📋 Copy Verse'; }, 2500);
+}
+
+function copyPrayer(){
+  const text = dailyPrayer + " | From World Gospel";
+  navigator.clipboard.writeText(text);
+  const btn = document.getElementById('copyPrayerBtn');
+  btn.innerText = '✅ Prayer Copied!';
+  setTimeout(() => { btn.innerText = '📋 Copy Prayer'; }, 2500);
 }
 </script>
 </body>
