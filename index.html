@@ -45,12 +45,16 @@
   .history-date{font-size:12px;color:#64748b;font-weight:bold;margin-bottom:4px}
   .history-text{font-size:15px;color:#0f172a;line-height:1.4;margin:4px 0}
   .history-ref{font-size:13px;font-weight:bold;color:#b45309}
+  .history-prayer{font-size:14px;color:#334155;font-style:italic;line-height:1.45;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1}
 
   .verse-box{background:white;color:#111;max-width:650px;margin:30px auto;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
   .verse-box h2{color:#b45309}
   #verse{font-size:22px;line-height:1.6}
   #ref{font-weight:bold;margin-top:15px;color:#0f172a}
   #date{color:#666}
+  .daily-prayer-box{background:#fef3c7;color:#111;border-left:4px solid #f59e0b;border-radius:10px;padding:15px 18px;margin:20px auto 0;text-align:left}
+  .daily-prayer-title{font-weight:bold;color:#b45309;margin-bottom:6px;font-size:15px}
+  #prayer{margin:0;font-size:16px;line-height:1.55;color:#1e293b;font-style:italic}
   .verse-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
   button.share{background:#f59e0b;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
   button.share-all{background:#16a34a;color:white;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
@@ -83,7 +87,7 @@
 <!-- History Modal -->
 <div class="modal" id="historyModal">
   <button class="modal-close" onclick="closeAll()">×</button>
-  <h3>📜 Previous Daily Verses</h3>
+  <h3>📜 Previous Daily Verses & Prayers</h3>
   <div id="historyList"></div>
 </div>
 
@@ -139,6 +143,10 @@
   <p id="date"></p>
   <p id="verse">Loading...</p>
   <p id="ref"></p>
+  <div class="daily-prayer-box">
+    <div class="daily-prayer-title">🙏 Prayer of the Day</div>
+    <p id="prayer">Loading prayer...</p>
+  </div>
   <div class="verse-actions">
     <button class="share" onclick="shareVerse()">Share on WhatsApp</button>
     <button class="share-all" onclick="shareAllApps()">📤 Share to Your Apps</button>
@@ -197,14 +205,35 @@ const verses = [
   {t:"Trust in the Lord with all your heart and lean not on your own understanding.", r:"Proverbs 3:5"}
 ];
 
+const prayerOpenings = [
+  "Lord, thank You for Your Word in",
+  "Heavenly Father, speak to my heart through",
+  "Gracious God, guide my steps today using",
+  "Lord Jesus, strengthen my faith through"
+];
+
+const prayerClosings = [
+  "Help me walk in Your love, provide for every need today, and bring peace to my family. Amen.",
+  "Fill me with wisdom, courage, and hope for the road ahead, and keep those in need in Your care. Amen.",
+  "Let Your light shine through my life today and draw many hearts closer to You. Amen."
+];
+
+function generatePrayer(verseObj, dayNum){
+  const opening = prayerOpenings[dayNum % prayerOpenings.length];
+  const closing = prayerClosings[Math.floor(dayNum / prayerOpenings.length) % prayerClosings.length];
+  return `${opening} ${verseObj.r}. ${closing}`;
+}
+
 const today = new Date();
 const start = new Date(today.getFullYear(),0,0);
 const dayOfYear = Math.floor((today - start) / (1000*60*60*24));
 const verse = verses[dayOfYear % verses.length];
+const dailyPrayer = generatePrayer(verse, dayOfYear);
 
 document.getElementById('date').innerText = today.toDateString();
 document.getElementById('verse').innerText = '"' + verse.t + '"';
 document.getElementById('ref').innerText = "- " + verse.r;
+document.getElementById('prayer').innerText = dailyPrayer;
 
 function renderHistory(){
   const list = document.getElementById('historyList');
@@ -215,6 +244,7 @@ function renderHistory(){
     const pastStart = new Date(pastDate.getFullYear(),0,0);
     const pastDayOfYear = Math.floor((pastDate - pastStart) / (1000*60*60*24));
     const pastVerse = verses[((pastDayOfYear % verses.length) + verses.length) % verses.length];
+    const pastPrayer = generatePrayer(pastVerse, Math.max(0, pastDayOfYear));
 
     const item = document.createElement('div');
     item.className = 'history-item';
@@ -222,18 +252,19 @@ function renderHistory(){
       <div class="history-date">${pastDate.toDateString()}</div>
       <div class="history-text">"${pastVerse.t}"</div>
       <div class="history-ref">- ${pastVerse.r}</div>
+      <div class="history-prayer">🙏 ${pastPrayer}</div>
     `;
     list.appendChild(item);
   }
 }
 
 function shareVerse(){
-  const text = verse.t + " - " + verse.r + " | From World Gospel";
+  const text = verse.t + " - " + verse.r + "\nPrayer: " + dailyPrayer + " | From World Gospel";
   window.open("https://wa.me/?text=" + encodeURIComponent(text));
 }
 
 function shareAllApps(){
-  const text = '"' + verse.t + '" - ' + verse.r + " | From World Gospel";
+  const text = '"' + verse.t + '" - ' + verse.r + "\nPrayer: " + dailyPrayer + " | From World Gospel";
   if (navigator.share) {
     navigator.share({
       title: 'World Gospel - Verse of the Day',
@@ -241,12 +272,12 @@ function shareAllApps(){
     }).catch(() => {});
   } else {
     navigator.clipboard.writeText(text);
-    alert("Verse copied! Paste it into any app to share.");
+    alert("Verse and prayer copied! Paste it into any app to share.");
   }
 }
 
 function copyVerse(){
-  const text = '"' + verse.t + '" - ' + verse.r + " | From World Gospel";
+  const text = '"' + verse.t + '" - ' + verse.r + "\nPrayer: " + dailyPrayer + " | From World Gospel";
   navigator.clipboard.writeText(text);
   const btn = document.getElementById('copyVerseBtn');
   btn.innerText = '✅ Copied!';
