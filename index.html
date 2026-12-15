@@ -51,7 +51,12 @@
   #verse{font-size:22px;line-height:1.6}
   #ref{font-weight:bold;margin-top:15px;color:#0f172a}
   #date{color:#666}
-  button.share{background:#f59e0b;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:15px}
+  .verse-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+  button.share{background:#f59e0b;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
+  button.share-all{background:#16a34a;color:white;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
+  button.share-all:hover{background:#15803d}
+  button.copy-verse{background:#0f172a;color:white;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
+  button.copy-verse:hover{background:#1e293b}
   .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
   .card{background:#1e293b;padding:20px;border-radius:12px;width:250px}
   footer{padding:20px;color:#94a3b8}
@@ -135,7 +140,11 @@
   <p id="date"></p>
   <p id="verse">Loading...</p>
   <p id="ref"></p>
-  <button class="share" onclick="shareVerse()">Share on WhatsApp</button>
+  <div class="verse-actions">
+    <button class="share" onclick="shareVerse()">Share on WhatsApp</button>
+    <button class="share-all" onclick="shareAllApps()">📤 Share to All Apps</button>
+    <button class="copy-verse" id="copyVerseBtn" onclick="copyVerse()">📋 Copy</button>
+  </div>
 </div>
 
 <div class="grid" id="music">
@@ -222,6 +231,27 @@ function renderHistory(){
 function shareVerse(){
   const text = verse.t + " - " + verse.r + " | From World Gospel";
   window.open("https://wa.me/?text=" + encodeURIComponent(text));
+}
+
+function shareAllApps(){
+  const text = '"' + verse.t + '" - ' + verse.r + " | From World Gospel";
+  if (navigator.share) {
+    navigator.share({
+      title: 'World Gospel - Verse of the Day',
+      text: text
+    }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(text);
+    alert("Verse copied! Paste it into any app to share.");
+  }
+}
+
+function copyVerse(){
+  const text = '"' + verse.t + '" - ' + verse.r + " | From World Gospel";
+  navigator.clipboard.writeText(text);
+  const btn = document.getElementById('copyVerseBtn');
+  btn.innerText = '✅ Copied!';
+  setTimeout(() => { btn.innerText = '📋 Copy'; }, 2500);
 }
 </script>
 </body>
