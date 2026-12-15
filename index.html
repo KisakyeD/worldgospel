@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -208,23 +209,15 @@ const verses = [
   {t:"Trust in the Lord with all your heart and lean not on your own understanding.", r:"Proverbs 3:5"}
 ];
 
-const prayerOpenings = [
-  "Lord, thank You for Your Word in",
-  "Heavenly Father, speak to my heart through",
-  "Gracious God, guide my steps today using",
-  "Lord Jesus, strengthen my faith through"
-];
-
-const prayerClosings = [
-  "Help me walk in Your love, provide for every need today, and bring peace to my family. Amen.",
-  "Fill me with wisdom, courage, and hope for the road ahead, and keep those in need in Your care. Amen.",
-  "Let Your light shine through my life today and draw many hearts closer to You. Amen."
+const dailyPrayers = [
+  "Heavenly Father, thank You for the gift of this new day and for Your constant care over our lives. Guide our footsteps with Your wisdom, fill our hearts with peace and strength, and provide for every need in our homes. Watch over the children, comfort those who are hurting, and let Your light shine through all we say and do today. Amen.",
+  "Lord, thank You for Your Word and Your faithfulness every morning. Help us walk in Your love, provide for every need today, and bring peace to our families. Amen.",
+  "Gracious God, guide our steps today, fill us with wisdom, courage, and hope for the road ahead, and keep those in need in Your care. Amen.",
+  "Lord Jesus, strengthen our faith today, let Your light shine through our lives, and draw many hearts closer to You. Amen."
 ];
 
 function generatePrayer(verseObj, dayNum){
-  const opening = prayerOpenings[dayNum % prayerOpenings.length];
-  const closing = prayerClosings[Math.floor(dayNum / prayerOpenings.length) % prayerClosings.length];
-  return `${opening} ${verseObj.r}. ${closing}`;
+  return dailyPrayers[dayNum % dailyPrayers.length];
 }
 
 const today = new Date();
