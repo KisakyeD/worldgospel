@@ -8,91 +8,140 @@
   body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:white;text-align:center}
   header{padding:20px;background:#f59e0b;color:#111;position:relative}
   header h1{margin:0;font-size:32px}
+
+  /* Hamburger Menu */
   .hamburger{position:absolute;top:18px;left:18px;font-size:28px;cursor:pointer;background:#111;color:white;border:0;padding:8px 13px;border-radius:8px;z-index:100}
   .side-menu{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#111827;color:white;transition:0.3s;z-index:200;text-align:left;padding-top:70px;box-shadow:5px 0 20px rgba(0,0,0,.5)}
   .side-menu.open{left:0}
   .side-menu a{display:block;color:white;text-decoration:none;padding:15px 25px;font-size:18px;border-bottom:1px solid #374151}
   .side-menu a:hover{background:#f59e0b;color:#111}
   .close-btn{position:absolute;top:15px;right:15px;font-size:28px;cursor:pointer;background:none;border:0;color:white}
-  .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:150}
+  .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);z-index:150}
   .overlay.show{display:block}
+
   .hero{padding:60px 20px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?w=1200');background-size:cover}
+  
+  /* Donate Button */
+  .donate-btn{background:#ef4444;color:white;border:0;padding:14px 32px;font-size:18px;border-radius:30px;font-weight:bold;cursor:pointer;margin-top:15px;box-shadow:0 4px 15px rgba(239,68,68,.4);transition:0.2s}
+  .donate-btn:hover{background:#dc2626;transform:scale(1.03)}
+
+  /* Donate Modal */
+  .modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#111;width:90%;max-width:480px;max-height:85vh;overflow-y:auto;padding:25px;border-radius:15px;z-index:250;text-align:left;box-shadow:0 15px 40px rgba(0,0,0,.6);box-sizing:border-box}
+  .modal.open{display:block}
+  .modal-close{float:right;font-size:26px;font-weight:bold;cursor:pointer;background:none;border:0;color:#666;line-height:1}
+  .modal-close:hover{color:#111}
+  .modal h3{color:#b45309;margin-top:5px;text-align:center;font-size:22px}
+  .modal p{line-height:1.5;margin:10px 0;font-size:15px}
+  .impact-box{background:#fef3c7;padding:12px 15px;border-radius:10px;border-left:4px solid #f59e0b;margin:15px 0;font-weight:bold;color:#78350f}
+  .details-box{background:#f1f5f9;padding:15px;border-radius:10px;margin:15px 0;border:1px solid #cbd5e1}
+  .copy-btn{background:#0f172a;color:white;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:bold;width:100%;margin-top:8px;font-size:14px}
+  .copy-btn:hover{background:#1e293b}
+
   .verse-box{background:white;color:#111;max-width:650px;margin:30px auto;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
   .verse-box h2{color:#b45309}
   #verse{font-size:22px;line-height:1.6}
   #ref{font-weight:bold;margin-top:15px;color:#0f172a}
   #date{color:#666}
-  .share-title{margin-top:20px;font-weight:bold;color:#111}
-  .share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
-  .share-btn{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-  .share-btn span{font-size:11px;display:block}
-  .wa{background:#25D366}
-  .fb{background:#1877F2}
-  .x{background:#000}
-  .tg{background:#0088cc}
-  .ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
-  .ms{background:#006AFF}
-  .mail{background:#EA4335}
-  .copy{background:#6b7280}
-  .more{background:#f59e0b;color:#111}
-  .share-labels{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
-  .share-labels small{width:52px;text-align:center;color:#555;font-size:11px}
+  button.share{background:#f59e0b;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:15px}
   .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
   .card{background:#1e293b;padding:20px;border-radius:12px;width:250px}
   footer{padding:20px;color:#94a3b8}
 </style>
 </head>
 <body>
+
+<!-- Hamburger Button Top Left -->
 <button class="hamburger" onclick="openMenu()">☰</button>
-<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- Shared Dark Overlay -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- Side Menu -->
 <div class="side-menu" id="sideMenu">
-  <button class="close-btn" onclick="closeMenu()">×</button>
-  <a href="#home" onclick="closeMenu()">🏠 Home</a>
-  <a href="#word" onclick="closeMenu()">📖 Word of God</a>
-  <a href="#music" onclick="closeMenu()">🎵 Gospel Music</a>
+  <button class="close-btn" onclick="closeAll()">×</button>
+  <a href="#home" onclick="closeAll()">🏠 Home</a>
+  <a href="#word" onclick="closeAll()">📖 Word of God</a>
+  <a href="#music" onclick="closeAll()">🎵 Gospel Music</a>
+  <a href="javascript:void(0)" onclick="openDonate()">❤️ Donate</a>
 </div>
+
+<!-- Donate Modal -->
+<div class="modal" id="donateModal">
+  <button class="modal-close" onclick="closeAll()">×</button>
+  <h3>HELP FEED A CHILD TODAY</h3>
+  <p>Hello, my name is <strong>KISAKYE Dagalous</strong> from Uganda. Welcome to <strong>WORLD GOSPEL</strong>.</p>
+  <p>Every day we feed children, pray with families, and share the Word of God.</p>
+  
+  <div class="impact-box">
+    $1 = 1 Meal for 1 Child<br>
+    $5 = Feeds 5 Children<br>
+    $10 = Feeds 10 Children for 1 Day
+  </div>
+
+  <p><strong>HOW TO DONATE:</strong><br>
+  Please use <strong>Sendwave or Remitly</strong></p>
+
+  <div class="details-box">
+    <strong>Name:</strong> Dagalous Kisakye<br>
+    <strong>Phone:</strong> +256747426445<br>
+    <strong>Network:</strong> Airtel<br>
+    <strong>Country:</strong> Uganda
+    <button class="copy-btn" id="copyBtn" onclick="copyPhone()">📋 Copy Phone Number</button>
+  </div>
+
+  <p>Your money comes in minutes, directly to my phone. I will post a photo and thank you by name.</p>
+  <p>God Bless You.<br><strong>- Kisakye</strong></p>
+</div>
+
 <header><h1>🌍 WORLD GOSPEL</h1><p>Spreading the Word to the World, Daily</p></header>
+
 <div class="hero" id="home">
   <h2>Daily Bible Verse</h2>
   <p>New verse every day - automatically</p>
+  <button class="donate-btn" onclick="openDonate()">❤️ Donate</button>
 </div>
+
 <div class="verse-box" id="word">
   <h2>✝️ Verse of the Day</h2>
   <p id="date"></p>
   <p id="verse">Loading...</p>
   <p id="ref"></p>
-  <p class="share-title">Share this verse:</p>
-  <div class="share-row">
-    <button class="share-btn wa" onclick="shareWhatsApp()" title="WhatsApp">💬</button>
-    <button class="share-btn fb" onclick="shareFacebook()" title="Facebook">f</button>
-    <button class="share-btn x" onclick="shareX()" title="X">𝕏</button>
-    <button class="share-btn tg" onclick="shareTelegram()" title="Telegram">✈️</button>
-    <button class="share-btn ig" onclick="shareInstagram()" title="Instagram">📷</button>
-    <button class="share-btn ms" onclick="shareMessenger()" title="Messenger">💬</button>
-    <button class="share-btn mail" onclick="shareEmail()" title="Email">✉️</button>
-    <button class="share-btn copy" onclick="copyVerse()" title="Copy">🔗</button>
-    <button class="share-btn more" onclick="shareAll()" title="All Apps">↗️</button>
-  </div>
-  <div class="share-labels">
-    <small>WhatsApp</small><small>Facebook</small><small>X</small><small>Telegram</small><small>Instagram</small><small>Messenger</small><small>Email</small><small>Copy</small><small>All Apps</small>
-  </div>
-  <p id="copyMsg" style="color:green;font-size:13px;height:18px"></p>
+  <button class="share" onclick="shareVerse()">Share on WhatsApp</button>
 </div>
+
 <div class="grid" id="music">
   <div class="card"><h3>🙏 Daily Devotion</h3><p>Short encouragement every morning to start your day with God.</p></div>
   <div class="card"><h3>📖 Word of God</h3><p>Read full chapters, Old and New Testament.</p></div>
   <div class="card"><h3>🎵 Gospel Music</h3><p>Gospel music, prayers and testimonies from around the world.</p></div>
 </div>
+
 <footer>© 2026 World Gospel | Made to Glorify God</footer>
+
 <script>
 function openMenu(){
   document.getElementById('sideMenu').classList.add('open');
   document.getElementById('overlay').classList.add('show');
 }
-function closeMenu(){
+
+function openDonate(){
   document.getElementById('sideMenu').classList.remove('open');
+  document.getElementById('donateModal').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+
+function closeAll(){
+  document.getElementById('sideMenu').classList.remove('open');
+  document.getElementById('donateModal').classList.remove('open');
   document.getElementById('overlay').classList.remove('show');
 }
+
+function copyPhone(){
+  navigator.clipboard.writeText('+256747426445');
+  const btn = document.getElementById('copyBtn');
+  btn.innerText = '✅ Phone Number Copied!';
+  setTimeout(() => { btn.innerText = '📋 Copy Phone Number'; }, 2500);
+}
+
 const verses = [
   {t:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.", r:"John 3:16"},
   {t:"I can do all this through him who gives me strength.", r:"Philippians 4:13"},
@@ -100,49 +149,19 @@ const verses = [
   {t:"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.", r:"Jeremiah 29:11"},
   {t:"Trust in the Lord with all your heart and lean not on your own understanding.", r:"Proverbs 3:5"}
 ];
+
 const today = new Date();
 const start = new Date(today.getFullYear(),0,0);
 const dayOfYear = Math.floor((today - start) / (1000*60*60*24));
 const verse = verses[dayOfYear % verses.length];
+
 document.getElementById('date').innerText = today.toDateString();
 document.getElementById('verse').innerText = '"' + verse.t + '"';
 document.getElementById('ref').innerText = "- " + verse.r;
-function getText(){
-  return '"' + verse.t + '" - ' + verse.r + ' | From World Gospel - ' + window.location.href;
-}
-function shareWhatsApp(){
-  window.open("https://wa.me/?text=" + encodeURIComponent(getText()));
-}
-function shareFacebook(){
-  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + "&quote=" + encodeURIComponent(getText()));
-}
-function shareX(){
-  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(getText()));
-}
-function shareTelegram(){
-  window.open("https://t.me/share/url?url=" + encodeURIComponent(window.location.href) + "&text=" + encodeURIComponent(getText()));
-}
-function shareInstagram(){
-  copyVerse("Copied! Now paste in Instagram");
-}
-function shareMessenger(){
-  window.open("https://www.facebook.com/dialog/send?link=" + encodeURIComponent(window.location.href) + "&app_id=123456789&redirect_uri=" + encodeURIComponent(window.location.href));
-}
-function shareEmail(){
-  window.location.href = "mailto:?subject=" + encodeURIComponent("Daily Verse - World Gospel") + "&body=" + encodeURIComponent(getText());
-}
-function copyVerse(msg){
-  navigator.clipboard.writeText(getText()).then(function(){
-    document.getElementById('copyMsg').innerText = msg || "Copied! Paste anywhere.";
-    setTimeout(function(){ document.getElementById('copyMsg').innerText = ""; }, 2500);
-  });
-}
-function shareAll(){
-  if(navigator.share){
-    navigator.share({title:"World Gospel - Daily Verse", text:getText(), url:window.location.href});
-  } else {
-    copyVerse("Copied! Share to any app.");
-  }
+
+function shareVerse(){
+  const text = verse.t + " - " + verse.r + " | From World Gospel";
+  window.open("https://wa.me/?text=" + encodeURIComponent(text));
 }
 </script>
 </body>
