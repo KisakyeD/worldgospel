@@ -57,7 +57,7 @@
   .verse-box h2{color:#b45309}
   #verse{font-size:22px;line-height:1.6}
   #ref{font-weight:bold;margin-top:15px;color:#0f172a}
-  #date{color:#b45309;font-weight:bold;cursor:pointer;text-decoration:underline;display:inline-block}
+  #date{color:#666;font-weight:normal;cursor:default;text-decoration:none;display:block}
   .daily-prayer-box{background:#fef3c7;color:#111;border-left:4px solid #f59e0b;border-radius:10px;padding:15px 18px;margin:20px auto 0;text-align:left}
   .daily-prayer-title{font-weight:bold;color:#b45309;margin-bottom:6px;font-size:15px}
   #prayer{margin:0;font-size:16px;line-height:1.55;color:#1e293b;font-style:italic}
@@ -148,7 +148,7 @@
 
 <div class="verse-box" id="word">
   <h2>✝️ Verse of the Day</h2>
-  <p id="date" onclick="openHistory()" title="Click to view verse history"></p>
+  <p id="date"></p>
   <p id="verse">Loading...</p>
   <p id="ref"></p>
   <div class="daily-prayer-box">
@@ -231,7 +231,7 @@ const dayOfYear = Math.floor((today - start) / (1000*60*60*24));
 const verse = verses[dayOfYear % verses.length];
 const dailyPrayer = generatePrayer(verse, dayOfYear);
 
-document.getElementById('date').innerText = today.toDateString() + " (History)";
+document.getElementById('date').innerText = today.toDateString();
 document.getElementById('verse').innerText = '"' + verse.t + '"';
 document.getElementById('ref').innerText = "- " + verse.r;
 document.getElementById('prayer').innerText = dailyPrayer;
