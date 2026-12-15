@@ -6,58 +6,84 @@
 <title>World Gospel - Daily Bible Verse</title>
 <style>
   body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:white;text-align:center}
-  header{padding:20px;background:#f59e0b;color:#111}
+  header{padding:20px;background:#f59e0b;color:#111;position:relative}
   header h1{margin:0;font-size:32px}
+
+  /* Hamburger Menu */
+  .hamburger{position:absolute;top:18px;left:18px;font-size:28px;cursor:pointer;background:#111;color:white;border:0;padding:8px 13px;border-radius:8px;z-index:100}
+  .side-menu{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#111827;color:white;transition:0.3s;z-index:200;text-align:left;padding-top:70px;box-shadow:5px 0 20px rgba(0,0,0,.5)}
+  .side-menu.open{left:0}
+  .side-menu a{display:block;color:white;text-decoration:none;padding:15px 25px;font-size:18px;border-bottom:1px solid #374151}
+  .side-menu a:hover{background:#f59e0b;color:#111}
+  .close-btn{position:absolute;top:15px;right:15px;font-size:28px;cursor:pointer;background:none;border:0;color:white}
+  .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:150}
+  .overlay.show{display:block}
+
   .hero{padding:60px 20px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?w=1200');background-size:cover}
   .verse-box{background:white;color:#111;max-width:650px;margin:30px auto;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
   .verse-box h2{color:#b45309}
   #verse{font-size:22px;line-height:1.6}
   #ref{font-weight:bold;margin-top:15px;color:#0f172a}
   #date{color:#666}
-  button{background:#f59e0b;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:15px}
+  button.share{background:#f59e0b;border:0;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:15px}
   .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
   .card{background:#1e293b;padding:20px;border-radius:12px;width:250px}
   footer{padding:20px;color:#94a3b8}
 </style>
 </head>
 <body>
+
+<!-- Hamburger Button Top Left -->
+<button class="hamburger" onclick="openMenu()">☰</button>
+
+<!-- Side Menu -->
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="closeMenu()">×</button>
+  <a href="#home" onclick="closeMenu()">🏠 Home</a>
+  <a href="#word" onclick="closeMenu()">📖 Word of God</a>
+  <a href="#music" onclick="closeMenu()">🎵 Gospel Music</a>
+</div>
+
 <header><h1>🌍 WORLD GOSPEL</h1><p>Spreading the Word to the World, Daily</p></header>
 
-<div class="hero">
+<div class="hero" id="home">
   <h2>Daily Bible Verse</h2>
   <p>New verse every day - automatically</p>
 </div>
 
-<div class="verse-box">
+<div class="verse-box" id="word">
   <h2>✝️ Verse of the Day</h2>
   <p id="date"></p>
   <p id="verse">Loading...</p>
   <p id="ref"></p>
-  <button onclick="shareVerse()">Share on WhatsApp</button>
+  <button class="share" onclick="shareVerse()">Share on WhatsApp</button>
 </div>
 
-<div class="grid">
+<div class="grid" id="music">
   <div class="card"><h3>🙏 Daily Devotion</h3><p>Short encouragement every morning to start your day with God.</p></div>
-  <div class="card"><h3>📖 Read the Bible</h3><p>Read full chapters, Old and New Testament.</p></div>
-  <div class="card"><h3>🎵 Worship</h3><p>Gospel music, prayers and testimonies from around the world.</p></div>
+  <div class="card"><h3>📖 Word of God</h3><p>Read full chapters, Old and New Testament.</p></div>
+  <div class="card"><h3>🎵 Gospel Music</h3><p>Gospel music, prayers and testimonies from around the world.</p></div>
 </div>
 
 <footer>© 2026 World Gospel | Made to Glorify God</footer>
 
 <script>
-// 365 verses - site picks one based on day of year, so it changes daily automatically
+function openMenu(){
+  document.getElementById('sideMenu').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeMenu(){
+  document.getElementById('sideMenu').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
 const verses = [
   {t:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.", r:"John 3:16"},
   {t:"I can do all this through him who gives me strength.", r:"Philippians 4:13"},
   {t:"The Lord is my shepherd, I lack nothing.", r:"Psalm 23:1"},
   {t:"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.", r:"Jeremiah 29:11"},
-  {t:"Trust in the Lord with all your heart and lean not on your own understanding.", r:"Proverbs 3:5"},
-  {t:"Be strong and courageous, because you will lead these people to inherit the land I swore to their ancestors to give them.", r:"Joshua 1:6"},
-  {t:"And we know that in all things God works for the good of those who love him.", r:"Romans 8:28"},
-  {t:"The Lord is my light and my salvation - whom shall I fear?", r:"Psalm 27:1"},
-  {t:"But those who hope in the Lord will renew their strength. They will soar on wings like eagles.", r:"Isaiah 40:31"},
-  {t:"Let all that you do be done in love.", r:"1 Corinthians 16:14"}
-  // Add more verses here to reach 365 - just copy the line
+  {t:"Trust in the Lord with all your heart and lean not on your own understanding.", r:"Proverbs 3:5"}
 ];
 
 const today = new Date();
