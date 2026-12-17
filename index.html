@@ -36,31 +36,46 @@
   .modal h3{color:#b45309;margin-top:5px;text-align:center;font-size:22px}
   .modal p{line-height:1.5;margin:10px 0;font-size:15px}
   .impact-box{background:#fef3c7;padding:12px 15px;border-radius:10px;border-left:4px solid #f59e0b;margin:15px 0;font-weight:bold;color:#78350f}
-  .payment-icons{display:flex;align-items:center;gap:14px;margin:10px 0 12px;flex-wrap:wrap}
-  .payment-item{display:inline-flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;padding:6px 12px;border-radius:24px;font-weight:bold;font-size:14px;color:#0f172a}
+  .payment-icons{display:flex;align-items:center;gap:12px;margin:10px 0 12px;flex-wrap:wrap}
 
-  .icon-remitly,
-  .icon-sendwave {
+  .pay-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#fff;
+    color:#111;
+    padding:8px 16px 8px 8px;
+    border-radius:999px;
+    font-family:Arial,sans-serif;
+    font-weight:700;
+    font-size:16px;
+    text-decoration:none;
+    box-shadow:0 1px 4px rgba(0,0,0,.15);
+  }
+  .pay-icon{
+    width:32px;height:32px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .pay-icon.sendwave{ background:#FFD500; }
+  .pay-icon.sendwave svg{ width:22px;height:22px; }
+
+  /* Remitly: Slate blue circle + off-white handshake shield */
+  .icon-remitly {
     display: inline-block;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     flex-shrink: 0;
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-  }
-
-  /* Remitly: Slate blue circle + off-white handshake shield */
-  .icon-remitly {
     background-color: #2b425b;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%232b425b'/%3E%3Cpath d='M25 22h50v36L50 80 25 58V22z' fill='none' stroke='%23faf8f5' stroke-width='5.2' stroke-linejoin='round'/%3E%3Cpath d='M26 23l16 14M74 23L56 38' stroke='%23faf8f5' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M60 35c-4.5-2.5-9.5-1.5-13.5 1.8l-8 6.8c-3.2 2.7-3.4 7-.5 9.8 2.8 2.7 7 2.5 9.8-.2l5.8-5.2L73 64.5c2.2 1.9 2 5.2-.2 7.1-2 1.7-5 1.6-6.8-.2L52.5 59.5' fill='none' stroke='%23faf8f5' stroke-width='4.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M47 63.5l10 8.8M41.5 68.5l8.8 7.8M36.5 73l6.5 5.5' stroke='%23faf8f5' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E");
-  }
-
-  /* Sendwave: Bright yellow circle + dark maroon twin-wave S */
-  .icon-sendwave {
-    background-color: #fff200;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23fff200'/%3E%3Cpath d='M71 31c-10-7.5-30-8.5-38 1-5 6-2.5 14.5 9.5 17.5 12 3 23.5 1 29.5 8 2.5 3 3.2 7 1.8 11 4.5-5.5 4.8-14.5-2.5-20.5-7.5-6-20.5-5-31-9-5.5-2-7.2-5.5-4-8.5 5-4.5 19.5-3.5 28.7-1z' fill='%23320c14'/%3E%3Cpath d='M29 69c10 7.5 30 8.5 38-1 5-6 2.5-14.5-9.5-17.5-12-3-23.5-1-29.5-8-2.5-3-3.2-7-1.8-11-4.5 5.5-4.8 14.5 2.5 20.5 7.5 6 20.5 5 31 9 5.5 2 7.2 5.5 4 8.5-5 4.5-19.5 3.5-28.7 1z' fill='%23320c14'/%3E%3C/svg%3E");
   }
 
   .details-box{background:#f1f5f9;padding:15px;border-radius:10px;margin:15px 0;border:1px solid #cbd5e1}
@@ -144,14 +159,19 @@
   Please use <strong>Sendwave or Remitly</strong></p>
 
   <div class="payment-icons">
-    <span class="payment-item">
+    <span class="pay-btn">
       <span class="icon-remitly" aria-hidden="true"></span>
       <span>Remitly</span>
     </span>
-    <span class="payment-item">
-      <span class="icon-sendwave" aria-hidden="true"></span>
-      <span>Sendwave</span>
-    </span>
+    <a href="#" class="pay-btn">
+      <span class="pay-icon sendwave">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M70 18 C55 5, 30 8, 22 25 C14 42, 35 48, 55 55 C75 62, 88 70, 80 85 C72 100, 40 98, 28 82" stroke="#2D0A1A" stroke-width="16" stroke-linecap="round"/>
+          <path d="M30 82 C45 95, 70 92, 78 75 C86 58, 65 52, 45 45 C25 38, 12 30, 20 15 C28 0, 60 2, 72 18" stroke="#2D0A1A" stroke-width="16" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Sendwave
+    </a>
   </div>
 
   <div class="details-box">
