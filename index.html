@@ -92,7 +92,10 @@
   .bible-controls select,.bible-controls input{flex:1;min-width:100px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#f8fafc;color:#0f172a}
   .bible-read-btn{background:#f59e0b;color:#111;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px}
   .bible-read-btn:hover{background:#d97706}
-  .bible-text{background:#f8fafc;border-left:4px solid #f59e0b;border-radius:8px;padding:14px;margin-top:12px;font-size:15px;line-height:1.6;color:#1e293b;white-space:pre-line;max-height:48vh;overflow-y:auto}
+  .bible-text{background:#f8fafc;border-left:4px solid #f59e0b;border-radius:8px;padding:14px;margin-top:12px;font-size:15px;line-height:1.6;color:#1e293b;max-height:48vh;overflow-y:auto}
+  .bible-heading{font-size:18px;font-weight:bold;color:#b45309;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #e2e8f0}
+  .bible-verse{margin:0 0 8px;text-indent:0}
+  .verse-num{font-size:11px;font-weight:bold;color:#b45309;vertical-align:super;margin-right:4px;user-select:none}
 
   /* History List Items */
   .history-item{background:#f8fafc;border-left:4px solid #f59e0b;padding:12px 15px;border-radius:8px;margin-bottom:12px;border-top:1px solid #e2e8f0;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
@@ -359,17 +362,26 @@ function loadBibleChapter(){
   const book = document.getElementById('bibleBook').value;
   const ch = document.getElementById('bibleChapter').value || 1;
   const box = document.getElementById('bibleContent');
-  box.innerText = 'Loading ' + book + ' ' + ch + '...';
+  box.innerHTML = 'Loading ' + book + ' ' + ch + '...';
   fetch('https://bible-api.com/' + encodeURIComponent(book + ' ' + ch))
     .then(r => {
       if(!r.ok) throw new Error('Chapter not found');
       return r.json();
     })
     .then(data => {
-      box.innerText = data.reference + '\n\n' + data.text.trim();
+      let html = '<div class="bible-heading">' + data.reference + '</div>';
+      if(Array.isArray(data.verses) && data.verses.length){
+        html += data.verses.map(v =>
+          '<p class="bible-verse"><span class="verse-num">' + v.verse + '</span>' + v.text.trim() + '</p>'
+        ).join('');
+      } else {
+        html += '<p class="bible-verse">' + data.text.trim() + '</p>';
+      }
+      box.innerHTML = html;
+      box.scrollTop = 0;
     })
     .catch(() => {
-      box.innerText = 'Could not load that chapter. Please check the chapter number and your internet connection.';
+      box.innerHTML = 'Could not load that chapter. Please check the chapter number and your internet connection.';
     });
 }
 
