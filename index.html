@@ -142,7 +142,7 @@
 <!-- Side Menu -->
 <div class="side-menu" id="sideMenu">
   <button class="close-btn" onclick="closeAll()">×</button>
-  <a href="#home" onclick="closeAll()">🏠 Home</a>
+  <a href="javascript:void(0)" onclick="closeAll(); window.scrollTo({top:0, behavior:'smooth'});">🏠 Home</a>
   <a href="#word" onclick="closeAll()">📖 Word of God</a>
   <a href="javascript:void(0)" onclick="openBible()">📚 Bible</a>
   <a href="javascript:void(0)" onclick="openHistory()">📜 History</a>
@@ -325,6 +325,16 @@
 <footer>© 2026 World Gospel | Made to Glorify God</footer>
 
 <script>
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.addEventListener('load', () => {
+  if (window.location.hash) {
+    history.replaceState(null, null, window.location.pathname + window.location.search);
+  }
+  window.scrollTo(0, 0);
+});
+
 function openMenu(){
   document.getElementById('sideMenu').classList.add('open');
   document.getElementById('overlay').classList.add('show');
